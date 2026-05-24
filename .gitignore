@@ -7,4 +7,3 @@ coverage*.html
 *.tfstate.*
 .terraform/
 *.tfplan
-
