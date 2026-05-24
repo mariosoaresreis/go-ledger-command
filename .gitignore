@@ -1,0 +1,10 @@
+.idea/
+bin/
+coverage*.out
+coverage*.html
+.deploy-*.log
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
+
