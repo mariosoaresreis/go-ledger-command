@@ -8,6 +8,7 @@
 # OPTIONS
 #   --env          prod|staging          (default: prod)
 #   --tag          image tag to deploy   (default: git short sha)
+#   --query-tag    query image tag        (default: latest)
 #   --plan-only    terraform plan, no apply
 #   --dry-run      print steps, execute nothing
 #   --auto-approve skip confirmation prompts
@@ -26,6 +27,7 @@ set -euo pipefail
 # ── Defaults ──────────────────────────────────────────────────────────────────
 ENV="prod"
 TAG="$(git rev-parse --short HEAD 2>/dev/null || echo latest)"
+QUERY_IMAGE_TAG="latest"
 PLAN_ONLY=false
 DRY_RUN=false
 AUTO_APPROVE=""
@@ -49,6 +51,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --env)          ENV="$2";  shift 2 ;;
     --tag)          TAG="$2";  shift 2 ;;
+    --query-tag)    QUERY_IMAGE_TAG="$2"; shift 2 ;;
     --plan-only)    PLAN_ONLY=true;  shift ;;
     --dry-run)      DRY_RUN=true;    shift ;;
     --auto-approve) AUTO_APPROVE="-auto-approve"; shift ;;
@@ -124,6 +127,7 @@ tf_plan() {
   [[ "$DRY_RUN" == true ]] && { dry "terraform plan -var=image_tag=$TAG"; return; }
   terraform -chdir="$TF_ENV_DIR" plan \
     -var="image_tag=$TAG" \
+    -var="query_image_tag=$QUERY_IMAGE_TAG" \
     -var-file="terraform.tfvars" \
     -out="$TF_ENV_DIR/.tfplan" \
     2>&1 | tee -a "$LOG"
@@ -228,6 +232,7 @@ banner() {
   echo "  ╚════════════════════════════════════╝${NC}"
   log "env:       $ENV"
   log "image tag: $TAG"
+  log "query tag: $QUERY_IMAGE_TAG"
   log "plan-only: $PLAN_ONLY"
   log "dry-run:   $DRY_RUN"
   log "rollback:  $ROLLBACK"

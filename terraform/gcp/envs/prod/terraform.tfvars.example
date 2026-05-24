@@ -1,0 +1,26 @@
+# Copy to terraform.tfvars and fill values.
+project_id           = "my-gcp-project"
+region               = "us-central1"
+gke_cluster_name     = "ledger-gke"
+gke_cluster_location = "us-central1"
+
+# Full image reference in Artifact Registry.
+query_image = "us-central1-docker.pkg.dev/my-gcp-project/ledger/ledger-query:latest"
+
+# Shared Kafka broker used by command + query sides.
+kafka_broker = "kafka-bootstrap.kafka.svc.cluster.local:9092"
+
+# Query read-model Postgres URL.
+query_database_url = "postgres://ledger:<password>@10.10.0.5:5432/ledger_query?sslmode=disable"
+
+namespace      = "ledger"
+query_replicas = 2
+gin_mode       = "release"
+query_port     = 8081
+
+# Optional public ingress
+create_ingress = false
+query_host     = "query.example.com"
+ingress_pre_shared_cert = ""
+
+

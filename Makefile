@@ -1,4 +1,4 @@
-.PHONY: run build test test-unit test-integration test-coverage lint migrate docker-up docker-down observability-up observability-smoke observability-down tf-init tf-plan tf-apply deploy
+.PHONY: run build test test-unit test-integration test-coverage lint migrate docker-up docker-down observability-up observability-smoke observability-down tf-init tf-plan tf-apply deploy tf-init-gcp-query tf-plan-gcp-query tf-apply-gcp-query deploy-gcp-query deploy-gcp-cqrs-smoke destroy-gcp-cqrs-smoke
 
 # ── local dev ──────────────────────────────────────────────────────────────
 run:
@@ -69,7 +69,7 @@ migrate:
 	docker compose exec postgres psql -U ledger -d ledger_command \
 	  -f /docker-entrypoint-initdb.d/001_init.sql
 
-# ── Terraform ──────────────────────────────────────────────────────────────
+# ── Terraform (AWS legacy) ───────────────────────────────────────────────
 TF_ENV    ?= prod
 TF_DIR     = terraform/envs/$(TF_ENV)
 IMAGE_TAG ?= $(shell git rev-parse --short HEAD)
@@ -86,9 +86,35 @@ tf-apply:
 tf-destroy:
 	terraform -chdir=$(TF_DIR) destroy -var="image_tag=$(IMAGE_TAG)"
 
+# ── Terraform (GCP query side) ───────────────────────────────────────────
+TF_GCP_QUERY_DIR      = terraform/gcp/envs/prod
+TF_GCP_QUERY_VAR_FILE ?= $(TF_GCP_QUERY_DIR)/terraform.tfvars
+QUERY_IMAGE           ?=
+GCP_PROJECT_ID        ?= ledger-493222
+GCP_REGION            ?= us-central1
+GCP_CLUSTER_NAME      ?= ledger-cqrs-dev
+
+tf-init-gcp-query:
+	terraform -chdir=$(TF_GCP_QUERY_DIR) init
+
+tf-plan-gcp-query:
+	terraform -chdir=$(TF_GCP_QUERY_DIR) plan -var-file=$(TF_GCP_QUERY_VAR_FILE) $(if $(QUERY_IMAGE),-var="query_image=$(QUERY_IMAGE)",)
+
+tf-apply-gcp-query:
+	terraform -chdir=$(TF_GCP_QUERY_DIR) apply -var-file=$(TF_GCP_QUERY_VAR_FILE) $(if $(QUERY_IMAGE),-var="query_image=$(QUERY_IMAGE)",)
+
 # ── Full deploy ────────────────────────────────────────────────────────────
 deploy:
 	bash scripts/deploy.sh --env $(TF_ENV) --tag $(IMAGE_TAG)
 
 deploy-dry:
 	bash scripts/deploy.sh --env $(TF_ENV) --tag $(IMAGE_TAG) --plan-only
+
+deploy-gcp-query:
+	bash scripts/deploy-gcp-query.sh --var-file $(TF_GCP_QUERY_VAR_FILE) $(if $(QUERY_IMAGE),--query-image $(QUERY_IMAGE),)
+
+deploy-gcp-cqrs-smoke:
+	bash scripts/deploy-gcp-cqrs-smoke.sh --project-id $(GCP_PROJECT_ID) --region $(GCP_REGION) --cluster-name $(GCP_CLUSTER_NAME)
+
+destroy-gcp-cqrs-smoke:
+	bash scripts/destroy-gcp-cqrs-smoke.sh --project-id $(GCP_PROJECT_ID) --region $(GCP_REGION) --cluster-name $(GCP_CLUSTER_NAME)
