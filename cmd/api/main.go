@@ -17,13 +17,13 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"go.uber.org/zap"
 
-	kafkaadapter "github.com/mariosoaresreis/ledger-command/internal/adapters/kafka"
-	"github.com/mariosoaresreis/ledger-command/internal/adapters/outbox"
-	pgadapter "github.com/mariosoaresreis/ledger-command/internal/adapters/postgres"
-	"github.com/mariosoaresreis/ledger-command/internal/application"
-	"github.com/mariosoaresreis/ledger-command/internal/docs"
-	"github.com/mariosoaresreis/ledger-command/internal/handler"
-	"github.com/mariosoaresreis/ledger-command/internal/observability"
+	kafkaadapter "github.com/mariosoaresreis/go-ledger-command/internal/adapters/kafka"
+	"github.com/mariosoaresreis/go-ledger-command/internal/adapters/outbox"
+	pgadapter "github.com/mariosoaresreis/go-ledger-command/internal/adapters/postgres"
+	"github.com/mariosoaresreis/go-ledger-command/internal/application"
+	"github.com/mariosoaresreis/go-ledger-command/internal/docs"
+	"github.com/mariosoaresreis/go-ledger-command/internal/handler"
+	"github.com/mariosoaresreis/go-ledger-command/internal/observability"
 )
 
 func main() {

@@ -10,7 +10,7 @@ import (
 	kafkago "github.com/segmentio/kafka-go"
 	"go.uber.org/zap"
 
-	"github.com/mariosoaresreis/ledger-command/internal/domain"
+	"github.com/mariosoaresreis/go-ledger-command/internal/domain"
 )
 
 const TopicTransactions = "ledger.transactions"

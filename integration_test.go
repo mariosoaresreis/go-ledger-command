@@ -17,10 +17,10 @@ import (
 	"github.com/shopspring/decimal"
 	"go.uber.org/zap"
 
-	pgadapter "github.com/mariosoaresreis/ledger-command/internal/adapters/postgres"
-	"github.com/mariosoaresreis/ledger-command/internal/application"
-	"github.com/mariosoaresreis/ledger-command/internal/domain"
-	"github.com/mariosoaresreis/ledger-command/internal/handler"
+	pgadapter "github.com/mariosoaresreis/go-ledger-command/internal/adapters/postgres"
+	"github.com/mariosoaresreis/go-ledger-command/internal/application"
+	"github.com/mariosoaresreis/go-ledger-command/internal/domain"
+	"github.com/mariosoaresreis/go-ledger-command/internal/handler"
 )
 
 var (

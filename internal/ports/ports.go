@@ -8,7 +8,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/shopspring/decimal"
 
-	"github.com/mariosoaresreis/ledger-command/internal/domain"
+	"github.com/mariosoaresreis/go-ledger-command/internal/domain"
 )
 
 // ── Inbound ports (HTTP → application) ──────────────────────────────────────

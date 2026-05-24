@@ -9,7 +9,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/mariosoaresreis/ledger-command/internal/domain"
+	"github.com/mariosoaresreis/go-ledger-command/internal/domain"
 )
 
 // OutboxRepo reads and manages the outbox_events table.

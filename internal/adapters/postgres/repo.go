@@ -12,7 +12,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/shopspring/decimal"
 
-	"github.com/mariosoaresreis/ledger-command/internal/domain"
+	"github.com/mariosoaresreis/go-ledger-command/internal/domain"
 )
 
 // Repo is the Postgres write adapter.

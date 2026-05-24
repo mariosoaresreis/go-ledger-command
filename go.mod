@@ -1,4 +1,4 @@
-module github.com/mariosoaresreis/ledger-command
+module github.com/mariosoaresreis/go-ledger-command
 
 go 1.25.0
 

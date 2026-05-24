@@ -14,9 +14,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"go.uber.org/zap"
 
-	pgadapter "github.com/mariosoaresreis/ledger-command/internal/adapters/postgres"
-	"github.com/mariosoaresreis/ledger-command/internal/domain"
-	"github.com/mariosoaresreis/ledger-command/internal/ports"
+	pgadapter "github.com/mariosoaresreis/go-ledger-command/internal/adapters/postgres"
+	"github.com/mariosoaresreis/go-ledger-command/internal/domain"
+	"github.com/mariosoaresreis/go-ledger-command/internal/ports"
 )
 
 var relayTestPool *pgxpool.Pool

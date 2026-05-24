@@ -10,8 +10,8 @@ import (
 	"github.com/shopspring/decimal"
 	"go.uber.org/zap"
 
-	"github.com/mariosoaresreis/ledger-command/internal/domain"
-	"github.com/mariosoaresreis/ledger-command/internal/ports"
+	"github.com/mariosoaresreis/go-ledger-command/internal/domain"
+	"github.com/mariosoaresreis/go-ledger-command/internal/ports"
 )
 
 // ── Mocks ──────────────────────────────────────────────────────────────────
