@@ -312,6 +312,9 @@ spec:
     - name: http
       port: 80
       targetPort: 8080
+  # MVP-only: expose swagger/API publicly for quick validation.
+  # Production: switch to ClusterIP and put behind authenticated ingress.
+  type: LoadBalancer
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -368,6 +371,9 @@ spec:
     - name: http
       port: 80
       targetPort: 8081
+  # MVP-only: expose swagger/API publicly for quick validation.
+  # Production: switch to ClusterIP and put behind authenticated ingress.
+  type: LoadBalancer
 EOF
 
 kubectl -n "$NAMESPACE" rollout status deploy/postgres --timeout=240s

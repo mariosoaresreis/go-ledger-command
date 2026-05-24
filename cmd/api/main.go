@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -20,6 +21,7 @@ import (
 	"github.com/mariosoaresreis/ledger-command/internal/adapters/outbox"
 	pgadapter "github.com/mariosoaresreis/ledger-command/internal/adapters/postgres"
 	"github.com/mariosoaresreis/ledger-command/internal/application"
+	"github.com/mariosoaresreis/ledger-command/internal/docs"
 	"github.com/mariosoaresreis/ledger-command/internal/handler"
 	"github.com/mariosoaresreis/ledger-command/internal/observability"
 )
@@ -82,6 +84,15 @@ func main() {
 			return
 		}
 		c.JSON(http.StatusOK, gin.H{"status": "ready"})
+	})
+	r.GET("/swagger-doc.json", func(c *gin.Context) {
+		c.Data(http.StatusOK, "application/json; charset=utf-8", docs.CommandOpenAPI())
+	})
+	r.GET("/swagger", func(c *gin.Context) {
+		c.Data(http.StatusOK, "text/html; charset=utf-8", []byte(swaggerUIHTML("/swagger-doc.json")))
+	})
+	r.GET("/swagger/index.html", func(c *gin.Context) {
+		c.Data(http.StatusOK, "text/html; charset=utf-8", []byte(swaggerUIHTML("/swagger-doc.json")))
 	})
 
 	h.Register(r.Group("/v1"))
@@ -171,3 +182,26 @@ func requestLogger(log *zap.Logger) gin.HandlerFunc {
 		)
 	}
 }
+
+func swaggerUIHTML(specPath string) string {
+  return strings.ReplaceAll(`<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Swagger UI</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+</head>
+<body>
+  <div id="swagger-ui"></div>
+  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+	window.ui = SwaggerUIBundle({
+	  url: "__SPEC_PATH__",
+	  dom_id: '#swagger-ui'
+	});
+  </script>
+</body>
+</html>
+`, "__SPEC_PATH__", specPath)
+}
+
